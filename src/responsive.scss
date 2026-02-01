@@ -1,0 +1,17 @@
+@mixin sm {   //Phone
+  @media (max-width: 738px) {
+    @content;
+  }
+}
+
+@mixin md {   //Tablette
+  @media (max-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin lg {  //PC
+  @media (max-width: 1366px) {
+    @content;
+  }
+}

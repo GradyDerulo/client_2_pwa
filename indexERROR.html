@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#667eea" />
+    <meta name="description" content="Gestion de ventes offline" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    
+    <title>Gestion de Ventes Offline</title>
+    
+    <!-- PWA Install Prompt -->
+    <style>
+      #pwa-install-prompt {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        right: 20px;
+        background: white;
+        color: #333;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        z-index: 10000;
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+      }
+      #pwa-install-prompt button {
+        background: #667eea;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-left: 10px;
+      }
+      #pwa-install-prompt button.secondary {
+        background: #ccc;
+        color: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    
+    <!-- PWA Install Prompt -->
+    <div id="pwa-install-prompt">
+      <span>📱 Installer l'application pour une meilleure expérience</span>
+      <div>
+        <button id="pwa-install-btn">Installer</button>
+        <button class="secondary" id="pwa-dismiss-btn">Non merci</button>
+      </div>
+    </div>
+    
+    <script>
+      // Gestion installation PWA
+      let deferredPrompt;
+      
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        document.getElementById('pwa-install-prompt').style.display = 'flex';
+      });
+      
+      document.getElementById('pwa-install-btn').onclick = () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then((choiceResult) => {
+            if (choiceResult.outcome === 'accepted') {
+              console.log('PWA installée');
+            }
+            deferredPrompt = null;
+          });
+        }
+        document.getElementById('pwa-install-prompt').style.display = 'none';
+      };
+      
+      document.getElementById('pwa-dismiss-btn').onclick = () => {
+        document.getElementById('pwa-install-prompt').style.display = 'none';
+      };
+    </script>
+  </body>
+</html>
