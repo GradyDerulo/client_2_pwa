@@ -11,6 +11,8 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 function App() {
    const [showButton, setShowButton] = useState(true);
 
+   const [inutile, setInutile] = useState(true);
+
 
 
   const [products, setProducts] = useState([]);
