@@ -41,6 +41,71 @@ function App() {
     quantity: '',
   });
 
+
+//--------------------------------- PWA add -------------------------------
+
+  // Ajoute en haut du composant App
+const [deferredPrompt, setDeferredPrompt] = useState(null);
+const [isInstallable, setIsInstallable] = useState(false);
+
+// Ajoute cet effet après les autres useEffect
+useEffect(() => {
+  // Écouter l'événement beforeinstallprompt
+  const handleBeforeInstallPrompt = (e) => {
+    // Empêcher l'affichage automatique
+    e.preventDefault();
+    // Stocker l'événement pour l'utiliser plus tard
+    setDeferredPrompt(e);
+    // Afficher le bouton d'installation
+    setIsInstallable(true);
+    
+    console.log('✅ PWA installable - Afficher le bouton d\'installation');
+  };
+
+  // Vérifier si l'app est déjà installée
+  const checkIfInstalled = () => {
+    if (window.matchMedia('(display-mode: standalone)').matches) {
+      console.log('📱 App déjà installée');
+      setIsInstallable(false);
+    }
+  };
+
+  window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+  checkIfInstalled();
+
+  return () => {
+    window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+  };
+}, []);
+
+
+const handleInstallClick = async () => {
+  if (!deferredPrompt) return;
+  
+  // Afficher la boîte de dialogue d'installation
+  deferredPrompt.prompt();
+  
+  // Attendre que l'utilisateur réponde
+  const { outcome } = await deferredPrompt.userChoice;
+  
+  console.log(`Résultat installation: ${outcome}`);
+  
+  // Réinitialiser
+  setDeferredPrompt(null);
+  setIsInstallable(false);
+};
+//--------------------------------- FIN PWA add -------------------------------
+
+
+
+
+
+
+
+
+
+
+
   /* 2️⃣ Fonction pour ouvrir le modal d’édition */
   function openEditModal(product) {
     setEditingProduct(product);
@@ -286,14 +351,26 @@ const styles = {
 
       {/* HEADER */}
 
-       {/* ⭐ AJOUTE CE BOUTON À LA FIN : */}
-
-     {/*      {showButton && (
-        <div onClick={handleInstall} style={styles.installButton}>
-          <span>📱</span>
-          <span>Installer l'App</span>
-        </div>
-      )} */}
+    
+          {isInstallable && (
+            <div className="row mb-3">
+              <div className="col-12">
+                <div className="alert alert-info d-flex justify-content-between align-items-center">
+                  <div>
+                    <strong>📱 Installer l'application</strong>
+                    <p className="mb-0">Pour une meilleure expérience, installez l'application</p>
+                  </div>
+                  <button 
+                    className="btn btn-primary"
+                    onClick={handleInstallClick}
+                  >
+                    <i className="bi bi-download me-2"></i>
+                    Installer l'App
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
 
       
       <button>BTN + </button>

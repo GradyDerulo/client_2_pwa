@@ -11,7 +11,7 @@ import db from './database';
 const API = axios.create({
   /* baseURL: 'http://localhost:5000/api', */
   baseURL:"https://backend-pwa-1-i1wf.onrender.com/api",
-  timeout: 10000,
+  timeout: 60000,             // timeout: 10000  // → 30000 ou 60000
 });
 
 // ===============================
